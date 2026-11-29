@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>emheal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&family=Poppins:wght@800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: #1b1c21;
+            font-family: 'Space Mono', monospace;
+            color: #221d0d;
+        }
+
+        body {
+            background:
+                linear-gradient(rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 0.7)),
+                url('bg.jpg') center / cover no-repeat,
+                #1b1c21;
+            padding: 14px;
+            overflow: hidden;
+        }
+
+        #scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .logo {
+            position: absolute;
+            top: 60px;
+            right: 28px;
+            z-index: 2;
+            color: #2a2b30;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 54px;
+            letter-spacing: -2px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .logo-mark {
+            position: absolute;
+            top: -40px;
+            left: 72%;
+            width: 80px;
+            height: 72px;
+            background: #2c3240;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            z-index: -1;
+        }
+
+        .card {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            width: min(460px, calc(100% - 28px));
+            background: #f5d547;
+            border-radius: 12px;
+            padding: 20px 22px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1;
+            margin: 0 0 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .role {
+            margin: 0 0 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .bio {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.6;
+            padding-top: 14px;
+            border-top: 1px solid rgba(34, 29, 13, 0.25);
+        }
+
+        .coming {
+            margin: 14px 0 0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .buttons a {
+            display: block;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            border: 1px solid rgba(34, 29, 13, 0.35);
+            border-radius: 7px;
+            color: #221d0d;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.15);
+            transition: background 0.2s;
+        }
+
+        .buttons a:hover { background: rgba(34, 29, 13, 0.12); }
+
+        footer {
+            position: fixed;
+            right: 24px;
+            bottom: 20px;
+            z-index: 2;
+            font-size: 13px;
+            color: #f5d547;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 16px; top: 100px; }
+            .logo { font-size: 36px; top: 56px; right: 16px; }
+            .logo-mark { width: 50px; height: 45px; top: -26px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="scene"></canvas>
+
+    <div class="logo">
+        <span class="logo-mark"></span>emheal
+    </div>
+
+    <main class="card">
+        <h1 class="title">Manos Helidonis Alexiou</h1>
+        <p class="role">Creative Technologist</p>
+
+        <p class="bio">Multidisciplinary architect and designer specializing in the creation of immersive user-centric spatial experiences and high-impact visual narratives. Driven by relentless curiosity, I bridge the gap between physical architecture and digital innovation through parametric design and emerging media technologies. With a proven track record in managing international projects and leading cross-functional teams, I am a dedicated lifelong learner committed to exploring the future of immersive environments and experiential design.</p>
+
+        <p class="coming">&gt; new website coming soon_</p>
+
+        <div class="buttons">
+            <a href="https://www.behance.net/emheal" target="_blank" rel="noopener">Portfolio</a>
+            <a href="https://www.linkedin.com/in/manosheal/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:contact@emheal.com">Contact</a>
+            <a href="radio.html">RADIOPORT</a>
+        </div>
+    </main>
+
+    <footer>(C) emheal 2026</footer>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+
+        const canvas = document.getElementById('scene');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.z = 8;
+
+        const cube = new THREE.Mesh(
+            new THREE.BoxGeometry(1.6, 1.6, 1.6),
+            new THREE.MeshStandardMaterial({ color: 0xf5d547, roughness: 0.4, metalness: 0.1 })
+        );
+        const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(cube.geometry),
+            new THREE.LineBasicMaterial({ color: 0x221d0d })
+        );
+        cube.add(edges);
+        scene.add(cube);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const light = new THREE.DirectionalLight(0xffffff, 1.2);
+        light.position.set(3, 4, 5);
+        scene.add(light);
+
+        function resize() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const clock = new THREE.Clock();
+        function animate() {
+            const t = clock.getElapsedTime();
+            cube.position.x = Math.sin(t * 0.5) * 3.2;
+            cube.position.y = Math.cos(t * 0.8) * 1.6;
+            cube.position.z = Math.sin(t * 0.3) * 1.5;
+            cube.rotation.x = t * 0.6;
+            cube.rotation.y = t * 0.9;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

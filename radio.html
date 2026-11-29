@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap Links (Matches index.html) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+  <link href="styles.css" rel="stylesheet">
+  <title>/RP//RADIOS/</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo">./RADIOPORT/</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="radio.html">Radios</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+        <li><a href="shuffle.html">Shuffle</a></li>
+        <li><a href="https://www.behance.net/emheal" target="_blank" rel="noopener">Portfolio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="rp-grid">
+
+      <!-- ===== PLAYER CARD 1: NTS 1 ===== -->
+      <div class="rp-player-wrap">
+        <div class="rp-panel" id="rp-panel-1">
+          <div class="rp-station-logo">
+             <!-- Added class rp-station-logo-img for styling -->
+             <img src="https://cdn-profiles.tunein.com/s150238/images/logog.jpg?t=159537" alt="NTS" class="rp-station-logo-img">
+          </div>
+          <div class="rp-content">
+            <div class="rp-station-info">
+              <div class="rp-station-name">NTS 1</div>
+              <div class="rp-station-sub">NTS Radio · eclectic · 128kbps</div>
+            </div>
+
+            <div class="rp-status-line">
+              <span class="rp-prompt">&gt;</span> <span class="rp-status-text">idle, press play to connect</span>
+            </div>
+
+            
+            <div class="rp-frequency-tag">FM 98.4</div>
+
+            <div class="rp-meter-row">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="rp-controls">
+              <button class="rp-toggle-btn" data-audio="rp-audio-1">[ PLAY ]</button>
+            </div>
+          </div>
+        </div>
+        <audio id="rp-audio-1" preload="none" src="https://stream-relay-geo.ntslive.net/stream?client=direct"></audio>
+      </div>
+
+      <!-- ===== PLAYER CARD 2: SOMA FM GROOVE SALAD ===== -->
+      <div class="rp-player-wrap">
+        <div class="rp-panel" id="rp-panel-2">
+          <div class="rp-station-logo">
+            <img src="https://cdn-profiles.tunein.com/s2591/images/logog.png?t=1" alt="SomaFM" class="rp-station-logo-img">
+          </div>
+          <div class="rp-content">
+            <div class="rp-station-info">
+              <div class="rp-station-name">Groove Salad</div>
+              <div class="rp-station-sub">SomaFM · ambient / downtempo · 128kbps</div>
+            </div>
+
+            <div class="rp-status-line">
+              <span class="rp-prompt">&gt;</span> <span class="rp-status-text">idle, press play to connect</span>
+            </div>
+
+            <!-- Frequency Tag (Replaces "Now Playing") -->
+            <div class="rp-frequency-tag">FM 104.7</div>
+
+            <div class="rp-meter-row">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="rp-controls">
+              <button class="rp-toggle-btn" data-audio="rp-audio-2">[ PLAY ]</button>
+            </div>
+          </div>
+        </div>
+        <audio id="rp-audio-2" preload="none" src="https://ice1.somafm.com/groovesalad-256-mp3"></audio>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    (C) ./RADIOPORT/2026
+  </footer> 
+
+  <script>
+    document.querySelectorAll('.rp-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const audioId = this.getAttribute('data-audio');
+        const audio = document.getElementById(audioId);
+        const panel = this.closest('.rp-panel');
+        const statusText = panel.querySelector('.rp-status-text');
+
+        if (audio.paused) {
+          document.querySelectorAll('audio').forEach(a => {
+            if (a !== audio) {
+              a.pause();
+              const otherPanel = a.closest('.rp-panel');
+              if (otherPanel) {
+                otherPanel.classList.remove('is-playing');
+                otherPanel.querySelector('.rp-toggle-btn').textContent = '[ PLAY ]';
+                otherPanel.querySelector('.rp-status-text').textContent = 'paused';
+              }
+            }
+          });
+
+          statusText.textContent = 'connecting to stream...';
+          audio.play().then(() => {
+            panel.classList.add('is-playing');
+            statusText.textContent = 'streaming live';
+            this.textContent = '[ PAUSE ]';
+          }).catch(err => {
+            statusText.textContent = 'error: could not connect';
+            console.error('Stream error:', err);
+          });
+        } else {
+          audio.pause();
+          panel.classList.remove('is-playing');
+          statusText.textContent = 'paused';
+          this.textContent = '[ PLAY ]';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
